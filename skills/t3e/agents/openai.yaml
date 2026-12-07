@@ -1,0 +1,4 @@
+interface:
+  display_name: "t3e"
+  short_description: "T3 대화창 안에 간결한 HTML 그림으로 설명"
+  default_prompt: "$t3e 를 사용해 방금 이야기한 것을 그림으로 설명해 줘"
