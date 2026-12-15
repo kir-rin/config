@@ -1,0 +1,4 @@
+interface:
+  display_name: "screen-refs"
+  short_description: "화면을 만들기 전에 레퍼런스로 전체 느낌을 정한다"
+  default_prompt: "$screen-refs 를 사용해 이 화면의 전체 느낌부터 정해 줘"
