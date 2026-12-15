@@ -1,0 +1,4 @@
+interface:
+  display_name: "t3v"
+  short_description: "화면을 비개발자가 보기 좋게 바꾼 시안 2~3가지를 대화창에 그려 보여 줘요"
+  default_prompt: "$t3v 를 사용해 이 화면의 시안 3가지를 보여 줘"

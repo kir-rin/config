@@ -1,0 +1,4 @@
+interface:
+  display_name: "component-refs"
+  short_description: "shadcn·ReUI·21st.dev 같은 곳에서 참고할 화면 조각을 찾아 추려 줘요"
+  default_prompt: "$component-refs 를 사용해 이 화면에 참고할 컴포넌트를 찾아 줘"
