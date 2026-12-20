@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "personal-design": {
+      "command": "uv",
+      "args": ["run", "--script", "${HOME}/config/claude/mcp/design/server.py"]
+    },
     "aws-docs": {
       "command": "uvx",
       "args": ["awslabs.aws-documentation-mcp-server@latest"]

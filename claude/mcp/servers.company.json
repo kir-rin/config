@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "personal-design": {
+      "command": "uv",
+      "args": ["run", "--script", "${HOME}/config/claude/mcp/design/server.py"]
+    },
     "k-on": {
       "command": "${HOME}/.local/bin/uv",
       "args": ["run", "--directory", "${HOME}/Krafton/infra/k-on-mcp", "k-on-mcp"]
