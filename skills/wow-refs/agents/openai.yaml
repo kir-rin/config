@@ -1,0 +1,4 @@
+interface:
+  display_name: "wow-refs"
+  short_description: "직접 써 볼 수 있는 와우포인트 있는 프로그램을 여러 개 모아 캡처와 하트 수로 늘어놓아 줘요"
+  default_prompt: "$wow-refs 를 사용해 와우포인트 있는 웹 프로그램을 여러 개 찾아 줘"
