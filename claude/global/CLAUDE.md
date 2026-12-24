@@ -29,6 +29,7 @@
 | 외부 요청자 요건·피드백 정리, 회신·확인 요청 | `~/config/claude/global/source-grounding.md` |
 | 사내 과거 논의·결정·회의를 물을 때, 에이전트 펫 브리핑 | `~/config/claude/global/kg.md` (로컬 전용, 공개 레포 제외) |
 | brainstorming 의 질문 단계 | `~/config/claude/global/brainstorming.md` |
+| 화면(페이지·데스크·시안)을 만들거나 고칠 때 — 말·순서·덜기·꾸밈 | `~/config/claude/global/ui-principles.md` |
 | AFFiNE | `~/config/claude/affine.md` |
 | 회의 내용을 기능목록·코드에 반영 | `~/config/claude/meeting-intake.md` |
 | 계획(과업 여러 개)을 subagent 로 실행 | `~/config/claude/subagent-plans.md` |
