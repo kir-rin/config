@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import html, json, os, subprocess, sys
+import html, json, os, re, subprocess, sys
 
 CSS = '''*{box-sizing:border-box}body{margin:0;font-size:14px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 h2{font-size:18px;line-height:1.4;margin:0}h2+p{margin:2px 0 0;font-size:13px;color:var(--muted-foreground)}section+section{margin-top:44px;padding-top:28px;border-top:1px solid var(--border)}
@@ -10,8 +10,11 @@ em{font-style:normal;font-size:11px;font-weight:700;line-height:17px;width:17px;
 figure{margin:0 0 12px}figcaption{font-size:12px;color:var(--muted-foreground);margin-bottom:4px}.shot{position:relative;border-radius:6px;box-shadow:0 0 0 1px var(--border)}.shot img{display:block;width:100%;border-radius:6px}
 .box{position:absolute;border:2px solid var(--c);border-radius:5px;background:color-mix(in srgb,var(--c) 10%,transparent)}.box em{right:-8px;top:-9px}.box.low em{top:auto;bottom:-13px}
 svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}path{fill:none;stroke-width:1.5}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:16px;font-size:13px}th{font-weight:600;text-align:left;font-size:12px;color:var(--muted-foreground);padding:0 10px 6px}th:first-child,td:first-child{width:142px;padding-left:0}
+td{vertical-align:top;padding:10px;border-top:1px solid var(--border)}td b{display:block}td small{display:block;font-size:12px;color:var(--muted-foreground);margin-top:2px}.tag{display:inline-block;font-size:11px;font-weight:700;color:var(--c);margin-bottom:2px}.none,.same td{color:var(--muted-foreground)}.same td b{font-weight:400}
+.added{--c:var(--success)}.changed{--c:var(--warning)}.same{--c:var(--muted-foreground)}.was{--c:var(--destructive)}.will{--c:var(--success)}td.was,td.will{background:color-mix(in srgb,var(--c) 7%,transparent)}mark{color:inherit;background:color-mix(in srgb,var(--c) 26%,transparent);border-radius:3px;padding:0 2px}.was mark{text-decoration:line-through}
 ul{padding-left:18px;margin:10px 0 0}li+li{margin-top:4px}
-@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr);gap:8px}svg{display:none}}'''
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr);gap:8px}svg{display:none}thead{display:none}table,tbody,tr,td{display:block;width:auto!important}tr{border-top:1px solid var(--border);padding:10px 0}td{border:0;padding:4px 8px}td.was::before{content:'전 ';font-weight:700}td.will::before{content:'후 ';font-weight:700}}'''
 
 JS = '''function draw(){document.querySelectorAll('.grid').forEach(g=>{g.querySelector('svg')?.remove();const R=g.getBoundingClientRect(),ns=[...g.querySelectorAll('.note')],of=n=>[...g.querySelectorAll('.box[data-n="'+n.dataset.n+'"]')];ns.forEach(n=>n.style.marginTop='0');if(innerWidth<=560)return;
 ns.forEach(n=>{const b=of(n)[0];if(b)n.style.marginTop=Math.max(0,b.getBoundingClientRect().top-n.getBoundingClientRect().top)+'px'});
@@ -51,6 +54,28 @@ def shot(s, base, out, i):
     return f'<figure>{caption}<div class="shot"><img src="{esc(target)}" alt="{esc(s.get("caption", ""))}">{boxes}</div></figure>'
 
 
+def marked(text):
+    return re.sub(r'\[\[(.+?)\]\]', r'<mark>\1</mark>', esc(text))
+
+
+def diff(d):
+    rows = ''
+    for r in d['rows']:
+        was, will = r.get('before'), r.get('after')
+        if was is None and will is None:
+            fail(f'「{r["label"]}」 에 before 와 after 가 둘 다 없음')
+        state, tag = ('added', '새로') if was is None else ('removed', '빠짐') if will is None else ('same', '그대로') if was == will else ('changed', '바뀜')
+        ask = f'<small>{esc(r["ask"])}</small>' if r.get('ask') else ''
+        head = f'<td><span class="tag">{tag}</span><b>{esc(r["label"])}</b>{ask}</td>'
+        if state == 'same':
+            rows += f'<tr class="same">{head}<td colspan="2">{marked(was)}</td></tr>'
+            continue
+        left = '<td class="none">없음</td>' if was is None else f'<td class="was">{marked(was)}</td>'
+        right = '<td class="none">없음</td>' if will is None else f'<td class="will">{marked(will)}</td>'
+        rows += f'<tr class="{state}">{head}{left}{right}</tr>'
+    return f'<table><thead><tr><th></th><th>{esc(d.get("before", "전"))}</th><th>{esc(d.get("after", "후"))}</th></tr></thead><tbody>{rows}</tbody></table>'
+
+
 def main():
     if len(sys.argv) != 3:
         fail('사용법: board.py <spec.json> <out.html>')
@@ -75,6 +100,8 @@ def main():
                 i += 1
                 shots += shot(s, base, out, i)
             body += f'<div class="scene"><h3>{esc(scene["title"])}</h3><div class="grid"><div class="notes">{notes}</div><div class="shots">{shots}</div></div></div>'
+        if section.get('diff'):
+            body += diff(section['diff'])
         if section.get('list'):
             body += '<ul>' + ''.join(f'<li>{esc(t)}</li>' for t in section['list']) + '</ul>'
         body += '</section>'
