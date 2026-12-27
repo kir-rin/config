@@ -1,0 +1,4 @@
+interface:
+  display_name: "t3a"
+  short_description: "요청 글과 실제 화면을 선과 하이라이트로 이어 대조"
+  default_prompt: "$t3a 를 사용해 요청한 것이 화면 어디에 반영됐는지 선으로 이어 보여 줘"
