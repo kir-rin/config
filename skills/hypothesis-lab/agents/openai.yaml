@@ -1,0 +1,4 @@
+interface:
+  display_name: "가설 검증 실험실"
+  short_description: "경쟁 가설과 반증 조건을 세우고 최소 실험으로 다음 결정을 좁힙니다"
+  default_prompt: "$hypothesis-lab으로 이 문제의 경쟁 가설을 세우고, 결론을 바꿀 가장 작은 실험부터 검증해 줘."
