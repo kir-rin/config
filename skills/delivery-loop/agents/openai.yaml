@@ -1,0 +1,4 @@
+interface:
+  display_name: "개발 시간 회고와 인수인계 QA"
+  short_description: "개발 시간이 부족했던 원인을 찾고 수정과 독립 QA를 마감 안에 배치합니다"
+  default_prompt: "$delivery-loop 로 이번 주 개발 시간이 부족했던 이유를 짚고, 다음 마감까지 개발과 QA를 어떻게 나눌지 정해 줘."
